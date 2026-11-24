@@ -1,0 +1,4 @@
+Pristine snapshot of https://github.com/zeromq/libzmq.git
+ref:    v4.3.5
+commit: 622fc6dde99ee172ebaa9c8628d85a7a1995a21d
+Imported by tools/import-libzmq.sh. Do not edit; licensed MPL-2.0 (see LICENSE).

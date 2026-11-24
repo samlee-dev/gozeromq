@@ -1,0 +1,4 @@
+Pristine snapshot of https://github.com/zeromq/libzmq-fuzz-corpora.git
+commit: ce5f5a7411c92764f77a61312c2a4218e741f509
+Seed corpora replayed by the upstream fuzzer tests (test_*_fuzzer).
+Imported by tools/import-libzmq.sh. Do not edit.
