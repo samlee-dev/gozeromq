@@ -20,6 +20,10 @@ func selectFdFits(fd base.Fd) bool {
 }
 
 // waitWsaEvents is never called: there is one family.
-func (s *Select) waitWsaEvents(timeout int) bool {
+func (s *Select) waitWsaEvents(timeout int) (wsaEvents, bool) {
 	panic("unreachable")
 }
+
+type wsaEvents struct{}
+
+func (e *wsaEvents) close() {}

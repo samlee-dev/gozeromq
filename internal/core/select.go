@@ -207,15 +207,16 @@ func (s *Select) Loop() {
 		if len(s.familyEntries) > 1 {
 			//  Windows only: wait for the WSA events of all the families,
 			//  then select () each family without waiting.
-			if !s.waitWsaEvents(timeout) {
-				continue
+			events, ok := s.waitWsaEvents(timeout)
+			if ok {
+				for _, fe := range s.familyEntries {
+					s.current = fe
+					n, err := s.selectCurrent(0)
+					s.dispatch(fe, n, err)
+				}
+				s.current = nil
 			}
-			for _, fe := range s.familyEntries {
-				s.current = fe
-				n, err := s.selectCurrent(0)
-				s.dispatch(fe, n, err)
-			}
-			s.current = nil
+			events.close()
 			continue
 		}
 

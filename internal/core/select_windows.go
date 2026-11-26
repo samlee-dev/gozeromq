@@ -28,18 +28,18 @@ func selectFdFits(fd base.Fd) bool {
 // then uses select () on each family to find out what actually changed.
 // WSAWaitForMultipleEvents cannot be used alone: it does not support more
 // than 64 events. Returns false when the timeout expired.
-func (s *Select) waitWsaEvents(timeout int) bool {
-	var events [4]windows.Handle
+//
+// The caller closes the events after it has handled the sockets: accept,
+// recv and send re-enable the network events of their socket, and the
+// AF_UNIX provider fails them (WSAENOTSOCK) once the event they are
+// associated with is closed.
+func (s *Select) waitWsaEvents(timeout int) (wsaEvents, bool) {
+	var events wsaEvents
 	for i := range events {
 		ev, err := windows.CreateEvent(nil, 1, 0, nil)
 		base.NoError(err)
 		events[i] = ev
 	}
-	defer func() {
-		for _, ev := range events {
-			windows.CloseHandle(ev)
-		}
-	}()
 
 	for _, fe := range s.familyEntries {
 		for _, entry := range fe.fdEntries {
@@ -74,5 +74,14 @@ func (s *Select) waitWsaEvents(timeout int) bool {
 	rc, err := windows.WaitForMultipleObjects(events[:], false, wait)
 	base.ZmqAssert(rc != windows.WAIT_FAILED)
 	base.NoError(err)
-	return rc != uint32(windows.WAIT_TIMEOUT)
+	return events, rc != uint32(windows.WAIT_TIMEOUT)
+}
+
+// wsaEvents are the event objects of one waitWsaEvents.
+type wsaEvents [4]windows.Handle
+
+func (e *wsaEvents) close() {
+	for _, ev := range e {
+		windows.CloseHandle(ev)
+	}
 }

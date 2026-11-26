@@ -86,13 +86,10 @@ jobs:
           GOARCH: ${{ matrix.goarch }}
         run: go vet ./zmq4/... ./internal/... ./tests/bufpool/... ./tests/pebbe/... ./bench/...
 
-  # The Go tests on Windows and macOS: never run there before this CI (only
-  # under Wine, or not at all), so they do not fail the build yet.
   go-other:
     name: Go tests (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
-    continue-on-error: true
     strategy:
       fail-fast: false
       matrix:
@@ -102,6 +99,12 @@ jobs:
       - uses: actions/setup-go@v6
         with:
           go-version-file: go.mod
+      # pebbe's TestPairIpc binds ipc:///tmp/tester: on Windows, \tmp on
+      # the current drive.
+      - name: Create \tmp
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: New-Item -ItemType Directory -Force -Path \tmp
       - name: go test
         shell: bash
         run: .github/scripts/gotest.sh -p 1 -count=1 ./zmq4/... ./internal/... ./tests/bufpool/... ./tests/pebbe/...
