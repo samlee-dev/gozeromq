@@ -16,7 +16,7 @@ GOTAGS ?=
 SONAME := libzmq.so.5
 GOLIB  := $(BUILD)/lib/$(SONAME)
 
-.PHONY: lib test test-go test-reference lib-windows test-windows test-go-windows lib-armv7 test-armv7 test-go-armv7 bench bench-reference benchstat clean
+.PHONY: lib test test-go test-reference lib-windows test-windows test-go-windows lib-armv7 test-armv7 test-go-armv7 bench bench-pebbe bench-c benchstat clean
 
 # The Go implementation as a libzmq shared library.
 lib:
@@ -103,16 +103,27 @@ bench:
 # pebbe/zmq4 (cgo). Same code: only the import path is changed.
 # A benchmark that fails there is reported in the output and the others
 # still run.
-BENCH_REF_OUT ?= bench/results/reference-libzmq-$(shell pkg-config --modversion libzmq).txt
+LIBZMQ_VERSION := $(shell pkg-config --modversion libzmq 2>/dev/null)
+BENCH_PEBBE_OUT ?= bench/results/pebbe-libzmq-$(LIBZMQ_VERSION).txt
 
-bench-reference:
-	@mkdir -p $(dir $(BENCH_REF_OUT))
-	rm -rf $(BUILD)/bench-reference
-	mkdir -p $(BUILD)/bench-reference
-	cp bench/doc.go $(BUILD)/bench-reference/
-	sed 's#zmq "github.com/samlee-dev/gozeromq/zmq4"#zmq "github.com/pebbe/zmq4"#' bench/bench_test.go > $(BUILD)/bench-reference/bench_test.go
-	printf 'module github.com/samlee-dev/gozeromq/bench\n\ngo 1.25\n\nrequire github.com/pebbe/zmq4 v1.4.0\n' > $(BUILD)/bench-reference/go.mod
-	cd $(BUILD)/bench-reference && { GOFLAGS=-mod=mod go test . -run '^$$' -bench '$(BENCH)' -benchtime $(BENCH_TIME) -count $(BENCH_COUNT) || true; } | tee $(abspath $(BENCH_REF_OUT))
+bench-pebbe:
+	@mkdir -p $(dir $(BENCH_PEBBE_OUT))
+	rm -rf $(BUILD)/bench-pebbe
+	mkdir -p $(BUILD)/bench-pebbe
+	cp bench/doc.go $(BUILD)/bench-pebbe/
+	sed 's#zmq "github.com/samlee-dev/gozeromq/zmq4"#zmq "github.com/pebbe/zmq4"#' bench/bench_test.go > $(BUILD)/bench-pebbe/bench_test.go
+	printf 'module github.com/samlee-dev/gozeromq/bench\n\ngo 1.25\n\nrequire github.com/pebbe/zmq4 v1.4.0\n' > $(BUILD)/bench-pebbe/go.mod
+	cd $(BUILD)/bench-pebbe && { GOFLAGS=-mod=mod go test . -run '^$$' -bench '$(BENCH)' -benchtime $(BENCH_TIME) -count $(BENCH_COUNT) || true; } | tee $(abspath $(BENCH_PEBBE_OUT))
+
+# The same benchmarks written in C (bench/c/bench.c) against the C libzmq
+# installed on the system: no Go, no cgo. Same output format, so benchstat
+# compares the three.
+BENCH_C_OUT ?= bench/results/c-libzmq-$(LIBZMQ_VERSION).txt
+
+bench-c:
+	@mkdir -p $(dir $(BENCH_C_OUT)) $(BUILD)
+	$(CC) -O2 -Wall -Wextra -o $(BUILD)/bench-c bench/c/bench.c $$(pkg-config --cflags --libs libzmq) -lpthread
+	$(BUILD)/bench-c -bench '$(BENCH)' -benchtime $(BENCH_TIME) -count $(BENCH_COUNT) | tee $(BENCH_C_OUT)
 
 benchstat:
 	@test -n "$(OLD)" -a -n "$(NEW)" || { echo "usage: make benchstat OLD=old.txt NEW=new.txt"; exit 2; }

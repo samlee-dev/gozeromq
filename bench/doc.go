@@ -5,9 +5,10 @@
 //
 // Run them with `make bench`, which writes the results to
 // bench/results/; compare two result files with benchstat
-// (golang.org/x/perf/cmd/benchstat). `make bench-reference` runs the same
-// benchmarks against the C libzmq through pebbe/zmq4, as a point of
-// comparison.
+// (golang.org/x/perf/cmd/benchstat). Two points of comparison, both on the
+// C libzmq installed on the system: `make bench-pebbe` runs the same
+// benchmarks through pebbe/zmq4 (cgo), and `make bench-c` runs the same
+// benchmarks written in C (c/bench.c), without Go or cgo.
 //
 // The benchmarks:
 //
