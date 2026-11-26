@@ -241,7 +241,7 @@ func (wd *WsDecoder) SizeReady(readPos []byte) (int, error) {
 		// a new message has started, but the size would exceed the pre-allocated arena
 		// (or readPos is in the initial handshake buffer)
 		// this happens every time when a message does not fit completely into the buffer
-		err = wd.inProgress.InitSize(int(wd.size))
+		err = wd.inProgress.InitSizeUninitialized(int(wd.size))
 	} else {
 		// construct message using n bytes from the buffer as storage
 		// increase buffer ref count

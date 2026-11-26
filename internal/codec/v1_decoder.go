@@ -111,7 +111,7 @@ func (vd *V1Decoder) EightByteSizeReady([]byte) (int, error) {
 
 	err := vd.inProgress.Close()
 	base.ZmqAssert(err == nil)
-	err = vd.inProgress.InitSize(msgSize)
+	err = vd.inProgress.InitSizeUninitialized(msgSize)
 	if err != nil {
 		base.ErrnoAssert(err == base.ENOMEM, err)
 		rc := vd.inProgress.Init()

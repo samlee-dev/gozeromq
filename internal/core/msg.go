@@ -28,6 +28,7 @@ type MsgContent struct {
 	ffn    MsgFreeFn
 	hint   any
 	refcnt base.AtomicCounter
+	pooled bool //  data returns to the buffer pool when freed
 }
 
 // Message flags.
@@ -190,6 +191,12 @@ func (m *Msg) InitSize(size int) error {
 }
 
 func (m *Msg) InitBuffer(buf []byte) error {
+	if len(buf) >= bufPoolMin {
+		m.InitSize(0)
+		m.type_ = msgTypeLmsg
+		m.content = newPooledContent(len(buf), buf)
+		return nil
+	}
 	if len(buf) > MsgMaxVsmSize {
 		//  InitSize and a copy, without the zeroing of the buffer by
 		//  make: append allocates without clearing what it copies over.
@@ -206,6 +213,18 @@ func (m *Msg) InitBuffer(buf []byte) error {
 		base.ZmqAssert(nil != buf)
 		copy(m.Data(), buf)
 	}
+	return nil
+}
+
+// InitSizeUninitialized is InitSize without zeroing, for a caller that
+// overwrites the whole data: large messages use the buffer pool.
+func (m *Msg) InitSizeUninitialized(size int) error {
+	if size < bufPoolMin {
+		return m.InitSize(size)
+	}
+	m.InitSize(0)
+	m.type_ = msgTypeLmsg
+	m.content = newPooledContent(size, nil)
 	return nil
 }
 
@@ -335,6 +354,9 @@ func (m *Msg) Close() error {
 		if m.flags&MsgShared == 0 || !m.content.refcnt.Sub(1) {
 			if m.content.ffn != nil {
 				m.content.ffn(m.content.data, m.content.hint)
+			}
+			if m.content.pooled {
+				putBuf(m.content)
 			}
 			m.content = nil
 		}
@@ -776,6 +798,7 @@ func (m *Msg) DetachData() []byte {
 	if m.type_ == msgTypeLmsg && m.flags&MsgShared == 0 && m.content.ffn == nil {
 		data := m.content.data
 		m.content.data = nil
+		m.content.pooled = false
 		return data
 	}
 	src := m.Data()

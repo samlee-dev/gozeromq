@@ -124,7 +124,7 @@ func (vd *V2Decoder) SizeReady(msgSize uint64, readPos []byte) (int, error) {
 	if !vd.zeroCopy || msgSize > uint64(len(readPos)) {
 		// a new message has started, but the size would exceed the pre-allocated arena
 		// this happens every time when a message does not fit completely into the buffer
-		err = vd.inProgress.InitSize(int(msgSize))
+		err = vd.inProgress.InitSizeUninitialized(int(msgSize))
 	} else {
 		// construct message using n bytes from the buffer as storage
 		// increase buffer ref count
