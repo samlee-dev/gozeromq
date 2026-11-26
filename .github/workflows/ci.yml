@@ -19,8 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
         with:
           go-version-file: go.mod
       - name: gofmt
@@ -32,17 +32,17 @@ jobs:
       # One package at a time: pebbe's root and draft tests use the same TCP
       # ports.
       - name: go test
-        run: go test -p 1 -count=1 ./...
+        run: .github/scripts/gotest.sh -p 1 -count=1 ./...
       - name: go test -race
-        run: go test -p 1 -count=1 -race ./tests/bufpool/... ./tests/pebbe/...
+        run: .github/scripts/gotest.sh -p 1 -count=1 -race ./tests/bufpool/... ./tests/pebbe/...
 
   upstream:
     name: libzmq test suite (Linux)
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
         with:
           go-version-file: go.mod
       - name: Install CMake, a C++ compiler and libsodium
@@ -74,8 +74,8 @@ jobs:
           - { goos: linux, goarch: arm }
           - { goos: linux, goarch: "386" }
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
         with:
           go-version-file: go.mod
       # capi needs cgo and is only built on Linux (upstream job).
@@ -98,10 +98,10 @@ jobs:
       matrix:
         os: [windows-latest, macos-latest]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
         with:
           go-version-file: go.mod
       - name: go test
         shell: bash
-        run: go test -p 1 -count=1 ./zmq4/... ./internal/... ./tests/bufpool/... ./tests/pebbe/...
+        run: .github/scripts/gotest.sh -p 1 -count=1 ./zmq4/... ./internal/... ./tests/bufpool/... ./tests/pebbe/...
