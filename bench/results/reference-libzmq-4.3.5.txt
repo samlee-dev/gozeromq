@@ -1,0 +1,366 @@
+goos: linux
+goarch: amd64
+pkg: github.com/samlee-dev/gozeromq/bench
+cpu: 13th Gen Intel(R) Core(TM) i7-13800H
+BenchmarkThroughput/transport=inproc/size=16-20         	 3848935	       308.3 ns/op	  51.90 MB/s	   3243582 msg/s	      80 B/op	       2 allocs/op
+BenchmarkThroughput/transport=inproc/size=16-20         	 3588390	       330.9 ns/op	  48.35 MB/s	   3022010 msg/s	      80 B/op	       2 allocs/op
+BenchmarkThroughput/transport=inproc/size=16-20         	 3732994	       345.3 ns/op	  46.33 MB/s	   2895916 msg/s	      80 B/op	       2 allocs/op
+BenchmarkThroughput/transport=inproc/size=16-20         	 3716032	       311.1 ns/op	  51.44 MB/s	   3214886 msg/s	      80 B/op	       2 allocs/op
+BenchmarkThroughput/transport=inproc/size=16-20         	 3619544	       319.6 ns/op	  50.07 MB/s	   3129155 msg/s	      80 B/op	       2 allocs/op
+BenchmarkThroughput/transport=inproc/size=16-20         	 3413547	       323.4 ns/op	  49.48 MB/s	   3092531 msg/s	      80 B/op	       2 allocs/op
+BenchmarkThroughput/transport=inproc/size=16-20         	 3687272	       343.5 ns/op	  46.58 MB/s	   2911457 msg/s	      80 B/op	       2 allocs/op
+BenchmarkThroughput/transport=inproc/size=16-20         	 3975086	       303.5 ns/op	  52.72 MB/s	   3294696 msg/s	      80 B/op	       2 allocs/op
+BenchmarkThroughput/transport=inproc/size=16-20         	 3970212	       307.0 ns/op	  52.12 MB/s	   3257601 msg/s	      80 B/op	       2 allocs/op
+BenchmarkThroughput/transport=inproc/size=16-20         	 4010629	       296.8 ns/op	  53.91 MB/s	   3369539 msg/s	      80 B/op	       2 allocs/op
+BenchmarkThroughput/transport=inproc/size=256-20        	 2338848	       505.9 ns/op	 506.02 MB/s	   1976660 msg/s	     320 B/op	       2 allocs/op
+BenchmarkThroughput/transport=inproc/size=256-20        	 2220241	       515.1 ns/op	 497.00 MB/s	   1941389 msg/s	     320 B/op	       2 allocs/op
+BenchmarkThroughput/transport=inproc/size=256-20        	 2598730	       498.0 ns/op	 514.01 MB/s	   2007842 msg/s	     320 B/op	       2 allocs/op
+BenchmarkThroughput/transport=inproc/size=256-20        	 2571537	       481.1 ns/op	 532.14 MB/s	   2078660 msg/s	     320 B/op	       2 allocs/op
+BenchmarkThroughput/transport=inproc/size=256-20        	 2455404	       548.9 ns/op	 466.42 MB/s	   1821935 msg/s	     320 B/op	       2 allocs/op
+BenchmarkThroughput/transport=inproc/size=256-20        	 2266657	       534.4 ns/op	 479.08 MB/s	   1871404 msg/s	     320 B/op	       2 allocs/op
+BenchmarkThroughput/transport=inproc/size=256-20        	 2129569	       525.0 ns/op	 487.58 MB/s	   1904613 msg/s	     320 B/op	       2 allocs/op
+BenchmarkThroughput/transport=inproc/size=256-20        	 2181892	       535.6 ns/op	 477.93 MB/s	   1866930 msg/s	     320 B/op	       2 allocs/op
+BenchmarkThroughput/transport=inproc/size=256-20        	 2178652	       523.8 ns/op	 488.74 MB/s	   1909134 msg/s	     320 B/op	       2 allocs/op
+BenchmarkThroughput/transport=inproc/size=256-20        	 2332724	       483.5 ns/op	 529.48 MB/s	   2068268 msg/s	     320 B/op	       2 allocs/op
+BenchmarkThroughput/transport=inproc/size=4K-20         	  740652	      1630 ns/op	2512.60 MB/s	    613428 msg/s	    4160 B/op	       2 allocs/op
+BenchmarkThroughput/transport=inproc/size=4K-20         	  680451	      1680 ns/op	2438.35 MB/s	    595301 msg/s	    4160 B/op	       2 allocs/op
+BenchmarkThroughput/transport=inproc/size=4K-20         	  735303	      1652 ns/op	2479.42 MB/s	    605326 msg/s	    4160 B/op	       2 allocs/op
+BenchmarkThroughput/transport=inproc/size=4K-20         	  702678	      1660 ns/op	2468.14 MB/s	    602574 msg/s	    4160 B/op	       2 allocs/op
+BenchmarkThroughput/transport=inproc/size=4K-20         	  718279	      1562 ns/op	2622.98 MB/s	    640377 msg/s	    4160 B/op	       2 allocs/op
+BenchmarkThroughput/transport=inproc/size=4K-20         	  854821	      1583 ns/op	2586.74 MB/s	    631527 msg/s	    4160 B/op	       2 allocs/op
+BenchmarkThroughput/transport=inproc/size=4K-20         	  707332	      1584 ns/op	2585.98 MB/s	    631343 msg/s	    4160 B/op	       2 allocs/op
+BenchmarkThroughput/transport=inproc/size=4K-20         	  744853	      1643 ns/op	2493.14 MB/s	    608677 msg/s	    4160 B/op	       2 allocs/op
+BenchmarkThroughput/transport=inproc/size=4K-20         	  671385	      1656 ns/op	2472.69 MB/s	    603685 msg/s	    4160 B/op	       2 allocs/op
+BenchmarkThroughput/transport=inproc/size=4K-20         	  650085	      1706 ns/op	2400.34 MB/s	    586019 msg/s	    4160 B/op	       2 allocs/op
+BenchmarkThroughput/transport=inproc/size=64K-20        	  102912	     11636 ns/op	5632.07 MB/s	     85939 msg/s	   65600 B/op	       2 allocs/op
+BenchmarkThroughput/transport=inproc/size=64K-20        	  100153	     11500 ns/op	5698.58 MB/s	     86953 msg/s	   65600 B/op	       2 allocs/op
+BenchmarkThroughput/transport=inproc/size=64K-20        	   95763	     11301 ns/op	5799.00 MB/s	     88486 msg/s	   65600 B/op	       2 allocs/op
+BenchmarkThroughput/transport=inproc/size=64K-20        	  111957	     11670 ns/op	5615.71 MB/s	     85689 msg/s	   65600 B/op	       2 allocs/op
+BenchmarkThroughput/transport=inproc/size=64K-20        	  107238	     11397 ns/op	5750.38 MB/s	     87744 msg/s	   65600 B/op	       2 allocs/op
+BenchmarkThroughput/transport=inproc/size=64K-20        	  105404	     11240 ns/op	5830.46 MB/s	     88966 msg/s	   65600 B/op	       2 allocs/op
+BenchmarkThroughput/transport=inproc/size=64K-20        	  102705	     11106 ns/op	5900.72 MB/s	     90038 msg/s	   65600 B/op	       2 allocs/op
+BenchmarkThroughput/transport=inproc/size=64K-20        	  106796	     11087 ns/op	5910.93 MB/s	     90194 msg/s	   65600 B/op	       2 allocs/op
+BenchmarkThroughput/transport=inproc/size=64K-20        	  107498	     10882 ns/op	6022.32 MB/s	     91893 msg/s	   65600 B/op	       2 allocs/op
+BenchmarkThroughput/transport=inproc/size=64K-20        	  104028	     11075 ns/op	5917.38 MB/s	     90292 msg/s	   65600 B/op	       2 allocs/op
+BenchmarkThroughput/transport=inproc/size=1M-20         	    5954	    222422 ns/op	4714.36 MB/s	      4496 msg/s	 1048646 B/op	       2 allocs/op
+BenchmarkThroughput/transport=inproc/size=1M-20         	    5046	    241835 ns/op	4335.92 MB/s	      4135 msg/s	 1048646 B/op	       2 allocs/op
+BenchmarkThroughput/transport=inproc/size=1M-20         	    6982	    238896 ns/op	4389.26 MB/s	      4186 msg/s	 1048645 B/op	       2 allocs/op
+BenchmarkThroughput/transport=inproc/size=1M-20         	    5136	    293100 ns/op	3577.53 MB/s	      3412 msg/s	 1048644 B/op	       2 allocs/op
+BenchmarkThroughput/transport=inproc/size=1M-20         	    4536	    268346 ns/op	3907.55 MB/s	      3727 msg/s	 1048644 B/op	       2 allocs/op
+BenchmarkThroughput/transport=inproc/size=1M-20         	    4130	    273467 ns/op	3834.38 MB/s	      3657 msg/s	 1048644 B/op	       2 allocs/op
+BenchmarkThroughput/transport=inproc/size=1M-20         	    5281	    261135 ns/op	4015.46 MB/s	      3829 msg/s	 1048644 B/op	       2 allocs/op
+BenchmarkThroughput/transport=inproc/size=1M-20         	    5155	    276365 ns/op	3794.18 MB/s	      3618 msg/s	 1048643 B/op	       2 allocs/op
+BenchmarkThroughput/transport=inproc/size=1M-20         	    4206	    281673 ns/op	3722.67 MB/s	      3550 msg/s	 1048643 B/op	       2 allocs/op
+BenchmarkThroughput/transport=inproc/size=1M-20         	    5090	    276174 ns/op	3796.80 MB/s	      3621 msg/s	 1048643 B/op	       2 allocs/op
+BenchmarkThroughput/transport=ipc/size=16-20            	 4431183	       285.1 ns/op	  56.12 MB/s	   3507704 msg/s	      80 B/op	       2 allocs/op
+BenchmarkThroughput/transport=ipc/size=16-20            	 3979374	       270.4 ns/op	  59.17 MB/s	   3698166 msg/s	      80 B/op	       2 allocs/op
+BenchmarkThroughput/transport=ipc/size=16-20            	 4312406	       296.8 ns/op	  53.92 MB/s	   3369727 msg/s	      80 B/op	       2 allocs/op
+BenchmarkThroughput/transport=ipc/size=16-20            	 4307172	       272.3 ns/op	  58.75 MB/s	   3671979 msg/s	      80 B/op	       2 allocs/op
+BenchmarkThroughput/transport=ipc/size=16-20            	 4215264	       323.2 ns/op	  49.51 MB/s	   3094491 msg/s	      80 B/op	       2 allocs/op
+BenchmarkThroughput/transport=ipc/size=16-20            	 4067779	       282.8 ns/op	  56.57 MB/s	   3535719 msg/s	      80 B/op	       2 allocs/op
+BenchmarkThroughput/transport=ipc/size=16-20            	 4380709	       276.2 ns/op	  57.93 MB/s	   3620585 msg/s	      80 B/op	       2 allocs/op
+BenchmarkThroughput/transport=ipc/size=16-20            	 4257477	       282.1 ns/op	  56.72 MB/s	   3544912 msg/s	      80 B/op	       2 allocs/op
+BenchmarkThroughput/transport=ipc/size=16-20            	 4338806	       284.2 ns/op	  56.30 MB/s	   3519039 msg/s	      80 B/op	       2 allocs/op
+BenchmarkThroughput/transport=ipc/size=16-20            	 4138802	       279.6 ns/op	  57.22 MB/s	   3576421 msg/s	      80 B/op	       2 allocs/op
+BenchmarkThroughput/transport=ipc/size=256-20           	 3220225	       383.1 ns/op	 668.15 MB/s	   2609975 msg/s	     320 B/op	       2 allocs/op
+BenchmarkThroughput/transport=ipc/size=256-20           	 3117490	       366.7 ns/op	 698.19 MB/s	   2727312 msg/s	     320 B/op	       2 allocs/op
+BenchmarkThroughput/transport=ipc/size=256-20           	 3281062	       362.6 ns/op	 705.99 MB/s	   2757755 msg/s	     320 B/op	       2 allocs/op
+BenchmarkThroughput/transport=ipc/size=256-20           	 3304860	       355.7 ns/op	 719.73 MB/s	   2811438 msg/s	     320 B/op	       2 allocs/op
+BenchmarkThroughput/transport=ipc/size=256-20           	 3307065	       365.2 ns/op	 701.07 MB/s	   2738548 msg/s	     320 B/op	       2 allocs/op
+BenchmarkThroughput/transport=ipc/size=256-20           	 3304550	       368.2 ns/op	 695.24 MB/s	   2715772 msg/s	     320 B/op	       2 allocs/op
+BenchmarkThroughput/transport=ipc/size=256-20           	 3271520	       361.2 ns/op	 708.71 MB/s	   2768387 msg/s	     320 B/op	       2 allocs/op
+BenchmarkThroughput/transport=ipc/size=256-20           	 3375482	       364.4 ns/op	 702.43 MB/s	   2743881 msg/s	     320 B/op	       2 allocs/op
+BenchmarkThroughput/transport=ipc/size=256-20           	 2467468	       588.6 ns/op	 434.96 MB/s	   1699060 msg/s	     320 B/op	       2 allocs/op
+BenchmarkThroughput/transport=ipc/size=256-20           	 2755347	       373.9 ns/op	 684.70 MB/s	   2674603 msg/s	     320 B/op	       2 allocs/op
+BenchmarkThroughput/transport=ipc/size=4K-20            	  595279	      1756 ns/op	2332.02 MB/s	    569340 msg/s	    4160 B/op	       2 allocs/op
+BenchmarkThroughput/transport=ipc/size=4K-20            	  674161	      1688 ns/op	2427.04 MB/s	    592539 msg/s	    4160 B/op	       2 allocs/op
+BenchmarkThroughput/transport=ipc/size=4K-20            	  638310	      1745 ns/op	2347.94 MB/s	    573228 msg/s	    4160 B/op	       2 allocs/op
+BenchmarkThroughput/transport=ipc/size=4K-20            	  609264	      2021 ns/op	2026.80 MB/s	    494825 msg/s	    4160 B/op	       2 allocs/op
+BenchmarkThroughput/transport=ipc/size=4K-20            	  608122	      2258 ns/op	1813.68 MB/s	    442794 msg/s	    4160 B/op	       2 allocs/op
+BenchmarkThroughput/transport=ipc/size=4K-20            	  622629	      1858 ns/op	2204.45 MB/s	    538196 msg/s	    4160 B/op	       2 allocs/op
+BenchmarkThroughput/transport=ipc/size=4K-20            	  568980	      1952 ns/op	2098.07 MB/s	    512225 msg/s	    4160 B/op	       2 allocs/op
+BenchmarkThroughput/transport=ipc/size=4K-20            	  535614	      1898 ns/op	2158.00 MB/s	    526855 msg/s	    4160 B/op	       2 allocs/op
+BenchmarkThroughput/transport=ipc/size=4K-20            	  650137	      1912 ns/op	2142.08 MB/s	    522968 msg/s	    4160 B/op	       2 allocs/op
+BenchmarkThroughput/transport=ipc/size=4K-20            	  601576	      1850 ns/op	2214.26 MB/s	    540590 msg/s	    4160 B/op	       2 allocs/op
+BenchmarkThroughput/transport=ipc/size=64K-20           	   83007	     15064 ns/op	4350.49 MB/s	     66383 msg/s	   65600 B/op	       2 allocs/op
+BenchmarkThroughput/transport=ipc/size=64K-20           	   88164	     13265 ns/op	4940.35 MB/s	     75384 msg/s	   65600 B/op	       2 allocs/op
+BenchmarkThroughput/transport=ipc/size=64K-20           	   89941	     13260 ns/op	4942.29 MB/s	     75413 msg/s	   65600 B/op	       2 allocs/op
+BenchmarkThroughput/transport=ipc/size=64K-20           	   78244	     13223 ns/op	4956.12 MB/s	     75624 msg/s	   65600 B/op	       2 allocs/op
+BenchmarkThroughput/transport=ipc/size=64K-20           	   75351	     14216 ns/op	4610.12 MB/s	     70345 msg/s	   65600 B/op	       2 allocs/op
+BenchmarkThroughput/transport=ipc/size=64K-20           	   73858	     15069 ns/op	4348.98 MB/s	     66360 msg/s	   65600 B/op	       2 allocs/op
+BenchmarkThroughput/transport=ipc/size=64K-20           	   83538	     14712 ns/op	4454.53 MB/s	     67971 msg/s	   65600 B/op	       2 allocs/op
+BenchmarkThroughput/transport=ipc/size=64K-20           	   83358	     16183 ns/op	4049.67 MB/s	     61793 msg/s	   65600 B/op	       2 allocs/op
+BenchmarkThroughput/transport=ipc/size=64K-20           	   84579	     14123 ns/op	4640.49 MB/s	     70808 msg/s	   65600 B/op	       2 allocs/op
+BenchmarkThroughput/transport=ipc/size=64K-20           	   72564	     15431 ns/op	4246.92 MB/s	     64803 msg/s	   65600 B/op	       2 allocs/op
+BenchmarkThroughput/transport=ipc/size=1M-20            	    4766	    260229 ns/op	4029.44 MB/s	      3843 msg/s	 1048644 B/op	       2 allocs/op
+BenchmarkThroughput/transport=ipc/size=1M-20            	    5055	    297577 ns/op	3523.71 MB/s	      3360 msg/s	 1048643 B/op	       2 allocs/op
+BenchmarkThroughput/transport=ipc/size=1M-20            	    4880	    266705 ns/op	3931.60 MB/s	      3749 msg/s	 1048644 B/op	       2 allocs/op
+BenchmarkThroughput/transport=ipc/size=1M-20            	    4575	    272018 ns/op	3854.80 MB/s	      3676 msg/s	 1048644 B/op	       2 allocs/op
+BenchmarkThroughput/transport=ipc/size=1M-20            	    4863	    311501 ns/op	3366.20 MB/s	      3210 msg/s	 1048643 B/op	       2 allocs/op
+BenchmarkThroughput/transport=ipc/size=1M-20            	    3832	    288232 ns/op	3637.96 MB/s	      3469 msg/s	 1048644 B/op	       2 allocs/op
+BenchmarkThroughput/transport=ipc/size=1M-20            	    5362	    230696 ns/op	4545.28 MB/s	      4335 msg/s	 1048645 B/op	       2 allocs/op
+BenchmarkThroughput/transport=ipc/size=1M-20            	    4737	    231205 ns/op	4535.26 MB/s	      4325 msg/s	 1048646 B/op	       2 allocs/op
+BenchmarkThroughput/transport=ipc/size=1M-20            	    4770	    329741 ns/op	3180.00 MB/s	      3033 msg/s	 1048644 B/op	       2 allocs/op
+BenchmarkThroughput/transport=ipc/size=1M-20            	    3078	    355095 ns/op	2952.94 MB/s	      2816 msg/s	 1048643 B/op	       2 allocs/op
+BenchmarkThroughput/transport=tcp/size=16-20            	 3636577	       346.0 ns/op	  46.25 MB/s	   2890508 msg/s	      80 B/op	       2 allocs/op
+BenchmarkThroughput/transport=tcp/size=16-20            	 3851638	       357.2 ns/op	  44.79 MB/s	   2799656 msg/s	      80 B/op	       2 allocs/op
+BenchmarkThroughput/transport=tcp/size=16-20            	 3673496	       338.5 ns/op	  47.27 MB/s	   2954435 msg/s	      80 B/op	       2 allocs/op
+BenchmarkThroughput/transport=tcp/size=16-20            	 3617910	       315.8 ns/op	  50.66 MB/s	   3166392 msg/s	      80 B/op	       2 allocs/op
+BenchmarkThroughput/transport=tcp/size=16-20            	 3489621	       328.0 ns/op	  48.79 MB/s	   3049129 msg/s	      80 B/op	       2 allocs/op
+BenchmarkThroughput/transport=tcp/size=16-20            	 3881260	       326.8 ns/op	  48.95 MB/s	   3059597 msg/s	      80 B/op	       2 allocs/op
+BenchmarkThroughput/transport=tcp/size=16-20            	 3377329	       325.3 ns/op	  49.18 MB/s	   3073661 msg/s	      80 B/op	       2 allocs/op
+BenchmarkThroughput/transport=tcp/size=16-20            	 3696564	       353.8 ns/op	  45.23 MB/s	   2826757 msg/s	      80 B/op	       2 allocs/op
+BenchmarkThroughput/transport=tcp/size=16-20            	 3206270	       313.2 ns/op	  51.09 MB/s	   3193122 msg/s	      80 B/op	       2 allocs/op
+BenchmarkThroughput/transport=tcp/size=16-20            	 3898026	       335.9 ns/op	  47.63 MB/s	   2977007 msg/s	      80 B/op	       2 allocs/op
+BenchmarkThroughput/transport=tcp/size=256-20           	 2927070	       442.6 ns/op	 578.45 MB/s	   2259582 msg/s	     320 B/op	       2 allocs/op
+BenchmarkThroughput/transport=tcp/size=256-20           	 2531463	       433.6 ns/op	 590.37 MB/s	   2306149 msg/s	     320 B/op	       2 allocs/op
+BenchmarkThroughput/transport=tcp/size=256-20           	 2590118	       436.4 ns/op	 586.66 MB/s	   2291646 msg/s	     320 B/op	       2 allocs/op
+BenchmarkThroughput/transport=tcp/size=256-20           	 2628558	       463.9 ns/op	 551.81 MB/s	   2155500 msg/s	     320 B/op	       2 allocs/op
+BenchmarkThroughput/transport=tcp/size=256-20           	 2662336	       472.5 ns/op	 541.84 MB/s	   2116563 msg/s	     320 B/op	       2 allocs/op
+BenchmarkThroughput/transport=tcp/size=256-20           	 2633170	       456.9 ns/op	 560.32 MB/s	   2188736 msg/s	     320 B/op	       2 allocs/op
+BenchmarkThroughput/transport=tcp/size=256-20           	 2675769	       472.3 ns/op	 542.04 MB/s	   2117334 msg/s	     320 B/op	       2 allocs/op
+BenchmarkThroughput/transport=tcp/size=256-20           	 2571556	       484.5 ns/op	 528.42 MB/s	   2064142 msg/s	     320 B/op	       2 allocs/op
+BenchmarkThroughput/transport=tcp/size=256-20           	 2551076	       456.2 ns/op	 561.19 MB/s	   2192153 msg/s	     320 B/op	       2 allocs/op
+BenchmarkThroughput/transport=tcp/size=256-20           	 2615442	       448.1 ns/op	 571.27 MB/s	   2231506 msg/s	     320 B/op	       2 allocs/op
+BenchmarkThroughput/transport=tcp/size=4K-20            	  335030	      3610 ns/op	1134.75 MB/s	    277039 msg/s	    4160 B/op	       2 allocs/op
+BenchmarkThroughput/transport=tcp/size=4K-20            	  467704	      3651 ns/op	1122.03 MB/s	    273933 msg/s	    4160 B/op	       2 allocs/op
+BenchmarkThroughput/transport=tcp/size=4K-20            	  289124	      3648 ns/op	1122.93 MB/s	    274152 msg/s	    4160 B/op	       2 allocs/op
+BenchmarkThroughput/transport=tcp/size=4K-20            	  305396	      3851 ns/op	1063.68 MB/s	    259687 msg/s	    4160 B/op	       2 allocs/op
+BenchmarkThroughput/transport=tcp/size=4K-20            	  342901	      3632 ns/op	1127.79 MB/s	    275340 msg/s	    4160 B/op	       2 allocs/op
+BenchmarkThroughput/transport=tcp/size=4K-20            	  296458	      3784 ns/op	1082.42 MB/s	    264264 msg/s	    4160 B/op	       2 allocs/op
+BenchmarkThroughput/transport=tcp/size=4K-20            	  301687	      3716 ns/op	1102.19 MB/s	    269089 msg/s	    4160 B/op	       2 allocs/op
+BenchmarkThroughput/transport=tcp/size=4K-20            	  298576	      3551 ns/op	1153.45 MB/s	    281603 msg/s	    4160 B/op	       2 allocs/op
+BenchmarkThroughput/transport=tcp/size=4K-20            	  322627	      3996 ns/op	1025.13 MB/s	    250277 msg/s	    4160 B/op	       2 allocs/op
+BenchmarkThroughput/transport=tcp/size=4K-20            	  320982	      3846 ns/op	1065.04 MB/s	    260020 msg/s	    4160 B/op	       2 allocs/op
+BenchmarkThroughput/transport=tcp/size=64K-20           	   56922	     23114 ns/op	2835.38 MB/s	     43264 msg/s	   65600 B/op	       2 allocs/op
+BenchmarkThroughput/transport=tcp/size=64K-20           	   51396	     22780 ns/op	2876.89 MB/s	     43898 msg/s	   65600 B/op	       2 allocs/op
+BenchmarkThroughput/transport=tcp/size=64K-20           	   49288	     23109 ns/op	2835.92 MB/s	     43273 msg/s	   65600 B/op	       2 allocs/op
+BenchmarkThroughput/transport=tcp/size=64K-20           	   51811	     23317 ns/op	2810.68 MB/s	     42888 msg/s	   65600 B/op	       2 allocs/op
+BenchmarkThroughput/transport=tcp/size=64K-20           	   51381	     21534 ns/op	3043.40 MB/s	     46439 msg/s	   65600 B/op	       2 allocs/op
+BenchmarkThroughput/transport=tcp/size=64K-20           	   57620	     22794 ns/op	2875.09 MB/s	     43870 msg/s	   65600 B/op	       2 allocs/op
+BenchmarkThroughput/transport=tcp/size=64K-20           	   58626	     22477 ns/op	2915.74 MB/s	     44491 msg/s	   65600 B/op	       2 allocs/op
+BenchmarkThroughput/transport=tcp/size=64K-20           	   53695	     23209 ns/op	2823.75 MB/s	     43087 msg/s	   65600 B/op	       2 allocs/op
+BenchmarkThroughput/transport=tcp/size=64K-20           	   54352	     21186 ns/op	3093.36 MB/s	     47201 msg/s	   65600 B/op	       2 allocs/op
+BenchmarkThroughput/transport=tcp/size=64K-20           	   46750	     22238 ns/op	2947.01 MB/s	     44968 msg/s	   65600 B/op	       2 allocs/op
+BenchmarkThroughput/transport=tcp/size=1M-20            	    3651	    332185 ns/op	3156.60 MB/s	      3010 msg/s	 1048644 B/op	       2 allocs/op
+BenchmarkThroughput/transport=tcp/size=1M-20            	    3350	    338870 ns/op	3094.33 MB/s	      2951 msg/s	 1048642 B/op	       2 allocs/op
+BenchmarkThroughput/transport=tcp/size=1M-20            	    3354	    366919 ns/op	2857.78 MB/s	      2725 msg/s	 1048644 B/op	       2 allocs/op
+BenchmarkThroughput/transport=tcp/size=1M-20            	    3693	    335027 ns/op	3129.82 MB/s	      2985 msg/s	 1048644 B/op	       2 allocs/op
+BenchmarkThroughput/transport=tcp/size=1M-20            	    3652	    329218 ns/op	3185.05 MB/s	      3038 msg/s	 1048643 B/op	       2 allocs/op
+BenchmarkThroughput/transport=tcp/size=1M-20            	    3500	    310098 ns/op	3381.43 MB/s	      3225 msg/s	 1048644 B/op	       2 allocs/op
+BenchmarkThroughput/transport=tcp/size=1M-20            	    3292	    323123 ns/op	3245.13 MB/s	      3095 msg/s	 1048644 B/op	       2 allocs/op
+BenchmarkThroughput/transport=tcp/size=1M-20            	    4105	    327729 ns/op	3199.52 MB/s	      3051 msg/s	 1048643 B/op	       2 allocs/op
+BenchmarkThroughput/transport=tcp/size=1M-20            	    4221	    332410 ns/op	3154.46 MB/s	      3008 msg/s	 1048644 B/op	       2 allocs/op
+BenchmarkThroughput/transport=tcp/size=1M-20            	    3790	    340815 ns/op	3076.67 MB/s	      2934 msg/s	 1048643 B/op	       2 allocs/op
+BenchmarkLatency/transport=inproc/size=16-20            	  193100	      6455 ns/op	     160 B/op	       4 allocs/op
+BenchmarkLatency/transport=inproc/size=16-20            	  213033	      8170 ns/op	     160 B/op	       4 allocs/op
+BenchmarkLatency/transport=inproc/size=16-20            	  150552	      7078 ns/op	     160 B/op	       4 allocs/op
+BenchmarkLatency/transport=inproc/size=16-20            	  154701	      7271 ns/op	     160 B/op	       4 allocs/op
+BenchmarkLatency/transport=inproc/size=16-20            	  178423	      7640 ns/op	     160 B/op	       4 allocs/op
+BenchmarkLatency/transport=inproc/size=16-20            	  194452	      7417 ns/op	     160 B/op	       4 allocs/op
+BenchmarkLatency/transport=inproc/size=16-20            	  196074	      7451 ns/op	     160 B/op	       4 allocs/op
+BenchmarkLatency/transport=inproc/size=16-20            	  150172	      6980 ns/op	     160 B/op	       4 allocs/op
+BenchmarkLatency/transport=inproc/size=16-20            	  179036	      7033 ns/op	     160 B/op	       4 allocs/op
+BenchmarkLatency/transport=inproc/size=16-20            	  181344	      6881 ns/op	     160 B/op	       4 allocs/op
+BenchmarkLatency/transport=inproc/size=4K-20            	   91528	     12265 ns/op	    8320 B/op	       4 allocs/op
+BenchmarkLatency/transport=inproc/size=4K-20            	  102672	     11748 ns/op	    8320 B/op	       4 allocs/op
+BenchmarkLatency/transport=inproc/size=4K-20            	  128815	     11846 ns/op	    8320 B/op	       4 allocs/op
+BenchmarkLatency/transport=inproc/size=4K-20            	   92275	     10864 ns/op	    8320 B/op	       4 allocs/op
+BenchmarkLatency/transport=inproc/size=4K-20            	   92685	     12516 ns/op	    8320 B/op	       4 allocs/op
+BenchmarkLatency/transport=inproc/size=4K-20            	   86145	     13122 ns/op	    8320 B/op	       4 allocs/op
+BenchmarkLatency/transport=inproc/size=4K-20            	   93811	     13700 ns/op	    8320 B/op	       4 allocs/op
+BenchmarkLatency/transport=inproc/size=4K-20            	   87399	     13546 ns/op	    8320 B/op	       4 allocs/op
+BenchmarkLatency/transport=inproc/size=4K-20            	   86522	     13696 ns/op	    8320 B/op	       4 allocs/op
+BenchmarkLatency/transport=inproc/size=4K-20            	   90388	     12494 ns/op	    8320 B/op	       4 allocs/op
+BenchmarkLatency/transport=inproc/size=64K-20           	   30866	     39120 ns/op	  131200 B/op	       4 allocs/op
+BenchmarkLatency/transport=inproc/size=64K-20           	   31611	     38053 ns/op	  131200 B/op	       4 allocs/op
+BenchmarkLatency/transport=inproc/size=64K-20           	   32125	     38051 ns/op	  131200 B/op	       4 allocs/op
+BenchmarkLatency/transport=inproc/size=64K-20           	   31423	     37445 ns/op	  131200 B/op	       4 allocs/op
+BenchmarkLatency/transport=inproc/size=64K-20           	   33241	     37988 ns/op	  131200 B/op	       4 allocs/op
+BenchmarkLatency/transport=inproc/size=64K-20           	   29528	     40248 ns/op	  131200 B/op	       4 allocs/op
+BenchmarkLatency/transport=inproc/size=64K-20           	   32650	     36511 ns/op	  131200 B/op	       4 allocs/op
+BenchmarkLatency/transport=inproc/size=64K-20           	   31190	     37835 ns/op	  131200 B/op	       4 allocs/op
+BenchmarkLatency/transport=inproc/size=64K-20           	   30679	     37807 ns/op	  131200 B/op	       4 allocs/op
+BenchmarkLatency/transport=inproc/size=64K-20           	   30732	     40096 ns/op	  131200 B/op	       4 allocs/op
+BenchmarkLatency/transport=ipc/size=16-20               	   64281	     20835 ns/op	     160 B/op	       4 allocs/op
+BenchmarkLatency/transport=ipc/size=16-20               	   53940	     22895 ns/op	     160 B/op	       4 allocs/op
+BenchmarkLatency/transport=ipc/size=16-20               	   53419	     19941 ns/op	     160 B/op	       4 allocs/op
+BenchmarkLatency/transport=ipc/size=16-20               	   64968	     20977 ns/op	     160 B/op	       4 allocs/op
+BenchmarkLatency/transport=ipc/size=16-20               	   63296	     20866 ns/op	     160 B/op	       4 allocs/op
+BenchmarkLatency/transport=ipc/size=16-20               	   47395	     22677 ns/op	     160 B/op	       4 allocs/op
+BenchmarkLatency/transport=ipc/size=16-20               	   58010	     18928 ns/op	     160 B/op	       4 allocs/op
+BenchmarkLatency/transport=ipc/size=16-20               	   69044	     19342 ns/op	     160 B/op	       4 allocs/op
+BenchmarkLatency/transport=ipc/size=16-20               	   51897	     20793 ns/op	     160 B/op	       4 allocs/op
+BenchmarkLatency/transport=ipc/size=16-20               	   59626	     20836 ns/op	     160 B/op	       4 allocs/op
+BenchmarkLatency/transport=ipc/size=4K-20               	   39901	     29930 ns/op	    8320 B/op	       4 allocs/op
+BenchmarkLatency/transport=ipc/size=4K-20               	   38256	     29715 ns/op	    8320 B/op	       4 allocs/op
+BenchmarkLatency/transport=ipc/size=4K-20               	   41028	     28707 ns/op	    8320 B/op	       4 allocs/op
+BenchmarkLatency/transport=ipc/size=4K-20               	   34350	     30675 ns/op	    8320 B/op	       4 allocs/op
+BenchmarkLatency/transport=ipc/size=4K-20               	   33806	     30771 ns/op	    8320 B/op	       4 allocs/op
+BenchmarkLatency/transport=ipc/size=4K-20               	   39704	     29965 ns/op	    8320 B/op	       4 allocs/op
+BenchmarkLatency/transport=ipc/size=4K-20               	   35721	     29666 ns/op	    8320 B/op	       4 allocs/op
+BenchmarkLatency/transport=ipc/size=4K-20               	   44605	     28556 ns/op	    8320 B/op	       4 allocs/op
+BenchmarkLatency/transport=ipc/size=4K-20               	   36794	     27585 ns/op	    8320 B/op	       4 allocs/op
+BenchmarkLatency/transport=ipc/size=4K-20               	   42962	     28651 ns/op	    8320 B/op	       4 allocs/op
+BenchmarkLatency/transport=ipc/size=64K-20              	   16680	     69632 ns/op	  131200 B/op	       4 allocs/op
+BenchmarkLatency/transport=ipc/size=64K-20              	   16880	     74500 ns/op	  131200 B/op	       4 allocs/op
+BenchmarkLatency/transport=ipc/size=64K-20              	   16731	     77639 ns/op	  131200 B/op	       4 allocs/op
+BenchmarkLatency/transport=ipc/size=64K-20              	   16725	     78268 ns/op	  131200 B/op	       4 allocs/op
+BenchmarkLatency/transport=ipc/size=64K-20              	   15838	     76727 ns/op	  131200 B/op	       4 allocs/op
+BenchmarkLatency/transport=ipc/size=64K-20              	   16399	     72750 ns/op	  131200 B/op	       4 allocs/op
+BenchmarkLatency/transport=ipc/size=64K-20              	   15427	     69966 ns/op	  131200 B/op	       4 allocs/op
+BenchmarkLatency/transport=ipc/size=64K-20              	   16388	     69856 ns/op	  131200 B/op	       4 allocs/op
+BenchmarkLatency/transport=ipc/size=64K-20              	   18306	     69826 ns/op	  131200 B/op	       4 allocs/op
+BenchmarkLatency/transport=ipc/size=64K-20              	   15463	     72282 ns/op	  131201 B/op	       4 allocs/op
+BenchmarkLatency/transport=tcp/size=16-20               	   48464	     24348 ns/op	     160 B/op	       4 allocs/op
+BenchmarkLatency/transport=tcp/size=16-20               	   52569	     24421 ns/op	     160 B/op	       4 allocs/op
+BenchmarkLatency/transport=tcp/size=16-20               	   52754	     29789 ns/op	     160 B/op	       4 allocs/op
+BenchmarkLatency/transport=tcp/size=16-20               	   46334	     28073 ns/op	     160 B/op	       4 allocs/op
+BenchmarkLatency/transport=tcp/size=16-20               	   38299	     27901 ns/op	     160 B/op	       4 allocs/op
+BenchmarkLatency/transport=tcp/size=16-20               	   39744	     28006 ns/op	     160 B/op	       4 allocs/op
+BenchmarkLatency/transport=tcp/size=16-20               	   40594	     31367 ns/op	     160 B/op	       4 allocs/op
+BenchmarkLatency/transport=tcp/size=16-20               	   41120	     28089 ns/op	     160 B/op	       4 allocs/op
+BenchmarkLatency/transport=tcp/size=16-20               	   43243	     26299 ns/op	     160 B/op	       4 allocs/op
+BenchmarkLatency/transport=tcp/size=16-20               	   41506	     26354 ns/op	     160 B/op	       4 allocs/op
+BenchmarkLatency/transport=tcp/size=4K-20               	   34135	     31532 ns/op	    8320 B/op	       4 allocs/op
+BenchmarkLatency/transport=tcp/size=4K-20               	   37010	     31992 ns/op	    8320 B/op	       4 allocs/op
+BenchmarkLatency/transport=tcp/size=4K-20               	   37282	     31053 ns/op	    8320 B/op	       4 allocs/op
+BenchmarkLatency/transport=tcp/size=4K-20               	   42702	     32887 ns/op	    8320 B/op	       4 allocs/op
+BenchmarkLatency/transport=tcp/size=4K-20               	   29926	     36817 ns/op	    8320 B/op	       4 allocs/op
+BenchmarkLatency/transport=tcp/size=4K-20               	   44613	     28814 ns/op	    8320 B/op	       4 allocs/op
+BenchmarkLatency/transport=tcp/size=4K-20               	   43911	     26463 ns/op	    8320 B/op	       4 allocs/op
+BenchmarkLatency/transport=tcp/size=4K-20               	   44023	     29215 ns/op	    8320 B/op	       4 allocs/op
+BenchmarkLatency/transport=tcp/size=4K-20               	   43212	     28069 ns/op	    8320 B/op	       4 allocs/op
+BenchmarkLatency/transport=tcp/size=4K-20               	   43754	     30135 ns/op	    8320 B/op	       4 allocs/op
+BenchmarkLatency/transport=tcp/size=64K-20              	   14247	     73052 ns/op	  131200 B/op	       4 allocs/op
+BenchmarkLatency/transport=tcp/size=64K-20              	   14814	     84673 ns/op	  131200 B/op	       4 allocs/op
+BenchmarkLatency/transport=tcp/size=64K-20              	   14797	     80422 ns/op	  131201 B/op	       4 allocs/op
+BenchmarkLatency/transport=tcp/size=64K-20              	   14707	     84147 ns/op	  131200 B/op	       4 allocs/op
+BenchmarkLatency/transport=tcp/size=64K-20              	   14576	     82237 ns/op	  131200 B/op	       4 allocs/op
+BenchmarkLatency/transport=tcp/size=64K-20              	   15021	     75240 ns/op	  131200 B/op	       4 allocs/op
+BenchmarkLatency/transport=tcp/size=64K-20              	   15242	     78576 ns/op	  131201 B/op	       4 allocs/op
+BenchmarkLatency/transport=tcp/size=64K-20              	   15013	     75180 ns/op	  131201 B/op	       4 allocs/op
+BenchmarkLatency/transport=tcp/size=64K-20              	   15187	     75995 ns/op	  131201 B/op	       4 allocs/op
+BenchmarkLatency/transport=tcp/size=64K-20              	   13183	    111812 ns/op	  131200 B/op	       4 allocs/op
+BenchmarkPubSub/transport=inproc/size=16/subs=4-20      	 2908435	       452.4 ns/op	  35.37 MB/s	   2210654 msg/s	     320 B/op	       8 allocs/op
+BenchmarkPubSub/transport=inproc/size=16/subs=4-20      	 2759151	       444.1 ns/op	  36.02 MB/s	   2251514 msg/s	     320 B/op	       8 allocs/op
+BenchmarkPubSub/transport=inproc/size=16/subs=4-20      	 2734449	       420.9 ns/op	  38.01 MB/s	   2375850 msg/s	     320 B/op	       8 allocs/op
+BenchmarkPubSub/transport=inproc/size=16/subs=4-20      	 3040411	       431.4 ns/op	  37.09 MB/s	   2317916 msg/s	     320 B/op	       8 allocs/op
+BenchmarkPubSub/transport=inproc/size=16/subs=4-20      	 2911755	       398.0 ns/op	  40.21 MB/s	   2512861 msg/s	     320 B/op	       8 allocs/op
+BenchmarkPubSub/transport=inproc/size=16/subs=4-20      	 2878518	       399.1 ns/op	  40.09 MB/s	   2505698 msg/s	     320 B/op	       8 allocs/op
+BenchmarkPubSub/transport=inproc/size=16/subs=4-20      	 2722579	       399.5 ns/op	  40.05 MB/s	   2502841 msg/s	     320 B/op	       8 allocs/op
+BenchmarkPubSub/transport=inproc/size=16/subs=4-20      	 2915722	       421.7 ns/op	  37.94 MB/s	   2371229 msg/s	     320 B/op	       8 allocs/op
+BenchmarkPubSub/transport=inproc/size=16/subs=4-20      	 2759715	       442.8 ns/op	  36.13 MB/s	   2258424 msg/s	     320 B/op	       8 allocs/op
+BenchmarkPubSub/transport=inproc/size=16/subs=4-20      	 2674940	       419.2 ns/op	  38.17 MB/s	   2385777 msg/s	     320 B/op	       8 allocs/op
+BenchmarkPubSub/transport=inproc/size=256/subs=4-20     	 2069354	       561.4 ns/op	 456.03 MB/s	   1781355 msg/s	    1280 B/op	       8 allocs/op
+BenchmarkPubSub/transport=inproc/size=256/subs=4-20     	 2131664	       561.2 ns/op	 456.12 MB/s	   1781738 msg/s	    1280 B/op	       8 allocs/op
+BenchmarkPubSub/transport=inproc/size=256/subs=4-20     	 2235398	       548.5 ns/op	 466.69 MB/s	   1822997 msg/s	    1280 B/op	       8 allocs/op
+BenchmarkPubSub/transport=inproc/size=256/subs=4-20     	 2162722	       566.6 ns/op	 451.81 MB/s	   1764873 msg/s	    1280 B/op	       8 allocs/op
+BenchmarkPubSub/transport=inproc/size=256/subs=4-20     	 2158666	       562.0 ns/op	 455.48 MB/s	   1779203 msg/s	    1280 B/op	       8 allocs/op
+BenchmarkPubSub/transport=inproc/size=256/subs=4-20     	 2067135	       571.3 ns/op	 448.09 MB/s	   1750362 msg/s	    1280 B/op	       8 allocs/op
+BenchmarkPubSub/transport=inproc/size=256/subs=4-20     	 2062921	       575.5 ns/op	 444.81 MB/s	   1737525 msg/s	    1280 B/op	       8 allocs/op
+BenchmarkPubSub/transport=inproc/size=256/subs=4-20     	 2065536	       574.2 ns/op	 445.81 MB/s	   1741433 msg/s	    1280 B/op	       8 allocs/op
+BenchmarkPubSub/transport=inproc/size=256/subs=4-20     	 2153966	       543.5 ns/op	 471.00 MB/s	   1839826 msg/s	    1280 B/op	       8 allocs/op
+BenchmarkPubSub/transport=inproc/size=256/subs=4-20     	 2011335	       560.4 ns/op	 456.85 MB/s	   1784590 msg/s	    1280 B/op	       8 allocs/op
+BenchmarkPubSub/transport=inproc/size=4K/subs=4-20      	  398991	      3392 ns/op	1207.51 MB/s	    294801 msg/s	   16640 B/op	       8 allocs/op
+BenchmarkPubSub/transport=inproc/size=4K/subs=4-20      	  394227	      3316 ns/op	1235.38 MB/s	    301606 msg/s	   16640 B/op	       8 allocs/op
+BenchmarkPubSub/transport=inproc/size=4K/subs=4-20      	  347152	      3430 ns/op	1194.12 MB/s	    291534 msg/s	   16640 B/op	       8 allocs/op
+BenchmarkPubSub/transport=inproc/size=4K/subs=4-20      	  361017	      3386 ns/op	1209.85 MB/s	    295374 msg/s	   16640 B/op	       8 allocs/op
+BenchmarkPubSub/transport=inproc/size=4K/subs=4-20      	  373696	      3389 ns/op	1208.70 MB/s	    295093 msg/s	   16640 B/op	       8 allocs/op
+BenchmarkPubSub/transport=inproc/size=4K/subs=4-20      	  349929	      3282 ns/op	1248.10 MB/s	    304712 msg/s	   16640 B/op	       8 allocs/op
+BenchmarkPubSub/transport=inproc/size=4K/subs=4-20      	  359883	      3383 ns/op	1210.64 MB/s	    295567 msg/s	   16640 B/op	       8 allocs/op
+BenchmarkPubSub/transport=inproc/size=4K/subs=4-20      	  360277	      3328 ns/op	1230.87 MB/s	    300506 msg/s	   16640 B/op	       8 allocs/op
+BenchmarkPubSub/transport=inproc/size=4K/subs=4-20      	  374168	      3310 ns/op	1237.58 MB/s	    302144 msg/s	   16640 B/op	       8 allocs/op
+BenchmarkPubSub/transport=inproc/size=4K/subs=4-20      	  358028	      3350 ns/op	1222.84 MB/s	    298544 msg/s	   16640 B/op	       8 allocs/op
+BenchmarkPubSub/transport=ipc/size=16/subs=4-20         	 2737850	       408.2 ns/op	  39.20 MB/s	   2449771 msg/s	     320 B/op	       8 allocs/op
+BenchmarkPubSub/transport=ipc/size=16/subs=4-20         	 2803258	       406.4 ns/op	  39.37 MB/s	   2460581 msg/s	     320 B/op	       8 allocs/op
+BenchmarkPubSub/transport=ipc/size=16/subs=4-20         	 2635540	       452.9 ns/op	  35.33 MB/s	   2208070 msg/s	     320 B/op	       8 allocs/op
+BenchmarkPubSub/transport=ipc/size=16/subs=4-20         	 2727097	       428.5 ns/op	  37.34 MB/s	   2333995 msg/s	     320 B/op	       8 allocs/op
+BenchmarkPubSub/transport=ipc/size=16/subs=4-20         	 2769588	       426.5 ns/op	  37.52 MB/s	   2344935 msg/s	     320 B/op	       8 allocs/op
+BenchmarkPubSub/transport=ipc/size=16/subs=4-20         	 2831061	       419.2 ns/op	  38.17 MB/s	   2385390 msg/s	     320 B/op	       8 allocs/op
+BenchmarkPubSub/transport=ipc/size=16/subs=4-20         	 2974262	       408.0 ns/op	  39.22 MB/s	   2451192 msg/s	     320 B/op	       8 allocs/op
+BenchmarkPubSub/transport=ipc/size=16/subs=4-20         	 2771751	       408.6 ns/op	  39.16 MB/s	   2447476 msg/s	     320 B/op	       8 allocs/op
+BenchmarkPubSub/transport=ipc/size=16/subs=4-20         	 2661564	       456.0 ns/op	  35.09 MB/s	   2193113 msg/s	     320 B/op	       8 allocs/op
+BenchmarkPubSub/transport=ipc/size=16/subs=4-20         	 2929479	       428.3 ns/op	  37.36 MB/s	   2334690 msg/s	     320 B/op	       8 allocs/op
+BenchmarkPubSub/transport=ipc/size=256/subs=4-20        	 1679070	       715.3 ns/op	 357.89 MB/s	   1398010 msg/s	    1280 B/op	       8 allocs/op
+BenchmarkPubSub/transport=ipc/size=256/subs=4-20        	 1606777	       734.5 ns/op	 348.56 MB/s	   1361550 msg/s	    1280 B/op	       8 allocs/op
+BenchmarkPubSub/transport=ipc/size=256/subs=4-20        	 1715206	       685.4 ns/op	 373.48 MB/s	   1458900 msg/s	    1280 B/op	       8 allocs/op
+BenchmarkPubSub/transport=ipc/size=256/subs=4-20        	 1762522	       677.0 ns/op	 378.13 MB/s	   1477083 msg/s	    1280 B/op	       8 allocs/op
+BenchmarkPubSub/transport=ipc/size=256/subs=4-20        	 1750186	       698.1 ns/op	 366.72 MB/s	   1432495 msg/s	    1280 B/op	       8 allocs/op
+BenchmarkPubSub/transport=ipc/size=256/subs=4-20        	 1751478	       713.0 ns/op	 359.05 MB/s	   1402547 msg/s	    1280 B/op	       8 allocs/op
+BenchmarkPubSub/transport=ipc/size=256/subs=4-20        	 1671446	       706.9 ns/op	 362.15 MB/s	   1414660 msg/s	    1280 B/op	       8 allocs/op
+BenchmarkPubSub/transport=ipc/size=256/subs=4-20        	 1710481	       719.2 ns/op	 355.96 MB/s	   1390488 msg/s	    1280 B/op	       8 allocs/op
+BenchmarkPubSub/transport=ipc/size=256/subs=4-20        	 1722746	       704.7 ns/op	 363.28 MB/s	   1419074 msg/s	    1280 B/op	       8 allocs/op
+BenchmarkPubSub/transport=ipc/size=256/subs=4-20        	 1708873	       692.7 ns/op	 369.58 MB/s	   1443692 msg/s	    1280 B/op	       8 allocs/op
+BenchmarkPubSub/transport=ipc/size=4K/subs=4-20         	  177009	      6869 ns/op	 596.27 MB/s	    145574 msg/s	   16640 B/op	       8 allocs/op
+BenchmarkPubSub/transport=ipc/size=4K/subs=4-20         	  179656	      7127 ns/op	 574.76 MB/s	    140321 msg/s	   16640 B/op	       8 allocs/op
+BenchmarkPubSub/transport=ipc/size=4K/subs=4-20         	  180903	      7056 ns/op	 580.52 MB/s	    141727 msg/s	   16640 B/op	       8 allocs/op
+BenchmarkPubSub/transport=ipc/size=4K/subs=4-20         	  175610	      7344 ns/op	 557.74 MB/s	    136168 msg/s	   16640 B/op	       8 allocs/op
+BenchmarkPubSub/transport=ipc/size=4K/subs=4-20         	  162894	      6556 ns/op	 624.75 MB/s	    152526 msg/s	   16640 B/op	       8 allocs/op
+BenchmarkPubSub/transport=ipc/size=4K/subs=4-20         	  181401	      6589 ns/op	 621.65 MB/s	    151771 msg/s	   16640 B/op	       8 allocs/op
+BenchmarkPubSub/transport=ipc/size=4K/subs=4-20         	  174842	      6847 ns/op	 598.24 MB/s	    146055 msg/s	   16640 B/op	       8 allocs/op
+BenchmarkPubSub/transport=ipc/size=4K/subs=4-20         	  156145	      6602 ns/op	 620.45 MB/s	    151478 msg/s	   16640 B/op	       8 allocs/op
+BenchmarkPubSub/transport=ipc/size=4K/subs=4-20         	  155276	      7128 ns/op	 574.65 MB/s	    140296 msg/s	   16640 B/op	       8 allocs/op
+BenchmarkPubSub/transport=ipc/size=4K/subs=4-20         	  148122	      7951 ns/op	 515.18 MB/s	    125776 msg/s	   16640 B/op	       8 allocs/op
+BenchmarkPubSub/transport=tcp/size=16/subs=4-20         	 2553781	       463.5 ns/op	  34.52 MB/s	   2157406 msg/s	     320 B/op	       8 allocs/op
+BenchmarkPubSub/transport=tcp/size=16/subs=4-20         	 2500933	       473.0 ns/op	  33.83 MB/s	   2114255 msg/s	     320 B/op	       8 allocs/op
+BenchmarkPubSub/transport=tcp/size=16/subs=4-20         	 2624380	       419.4 ns/op	  38.15 MB/s	   2384084 msg/s	     320 B/op	       8 allocs/op
+BenchmarkPubSub/transport=tcp/size=16/subs=4-20         	 2763001	       444.2 ns/op	  36.02 MB/s	   2251232 msg/s	     320 B/op	       8 allocs/op
+BenchmarkPubSub/transport=tcp/size=16/subs=4-20         	 2923797	       422.2 ns/op	  37.90 MB/s	   2368806 msg/s	     320 B/op	       8 allocs/op
+BenchmarkPubSub/transport=tcp/size=16/subs=4-20         	 2848054	       413.5 ns/op	  38.69 MB/s	   2418088 msg/s	     320 B/op	       8 allocs/op
+BenchmarkPubSub/transport=tcp/size=16/subs=4-20         	 2969625	       417.4 ns/op	  38.33 MB/s	   2395698 msg/s	     320 B/op	       8 allocs/op
+BenchmarkPubSub/transport=tcp/size=16/subs=4-20         	 2776473	       454.8 ns/op	  35.18 MB/s	   2198591 msg/s	     320 B/op	       8 allocs/op
+BenchmarkPubSub/transport=tcp/size=16/subs=4-20         	 2540198	       442.0 ns/op	  36.20 MB/s	   2262246 msg/s	     320 B/op	       8 allocs/op
+BenchmarkPubSub/transport=tcp/size=16/subs=4-20         	 2734496	       433.5 ns/op	  36.91 MB/s	   2306662 msg/s	     320 B/op	       8 allocs/op
+BenchmarkPubSub/transport=tcp/size=256/subs=4-20        	  815029	      1285 ns/op	 199.19 MB/s	    778070 msg/s	    1280 B/op	       8 allocs/op
+BenchmarkPubSub/transport=tcp/size=256/subs=4-20        	  984987	      1229 ns/op	 208.33 MB/s	    813787 msg/s	    1280 B/op	       8 allocs/op
+BenchmarkPubSub/transport=tcp/size=256/subs=4-20        	  931174	      1218 ns/op	 210.10 MB/s	    820705 msg/s	    1280 B/op	       8 allocs/op
+BenchmarkPubSub/transport=tcp/size=256/subs=4-20        	  930276	      1172 ns/op	 218.44 MB/s	    853281 msg/s	    1280 B/op	       8 allocs/op
+BenchmarkPubSub/transport=tcp/size=256/subs=4-20        	 1015402	      1162 ns/op	 220.39 MB/s	    860896 msg/s	    1280 B/op	       8 allocs/op
+BenchmarkPubSub/transport=tcp/size=256/subs=4-20        	 1001554	      1209 ns/op	 211.75 MB/s	    827132 msg/s	    1280 B/op	       8 allocs/op
+BenchmarkPubSub/transport=tcp/size=256/subs=4-20        	  935012	      1189 ns/op	 215.30 MB/s	    841016 msg/s	    1280 B/op	       8 allocs/op
+BenchmarkPubSub/transport=tcp/size=256/subs=4-20        	  972745	      1229 ns/op	 208.30 MB/s	    813669 msg/s	    1280 B/op	       8 allocs/op
+BenchmarkPubSub/transport=tcp/size=256/subs=4-20        	  919456	      1256 ns/op	 203.74 MB/s	    795869 msg/s	    1280 B/op	       8 allocs/op
+BenchmarkPubSub/transport=tcp/size=256/subs=4-20        	  997071	      1136 ns/op	 225.28 MB/s	    880006 msg/s	    1280 B/op	       8 allocs/op
+BenchmarkPubSub/transport=tcp/size=4K/subs=4-20         	   80961	     14648 ns/op	 279.62 MB/s	     68268 msg/s	   16640 B/op	       8 allocs/op
+BenchmarkPubSub/transport=tcp/size=4K/subs=4-20         	   82048	     14525 ns/op	 282.00 MB/s	     68848 msg/s	   16640 B/op	       8 allocs/op
+BenchmarkPubSub/transport=tcp/size=4K/subs=4-20         	   74163	     14526 ns/op	 281.98 MB/s	     68843 msg/s	   16640 B/op	       8 allocs/op
+BenchmarkPubSub/transport=tcp/size=4K/subs=4-20         	   77167	     14684 ns/op	 278.95 MB/s	     68102 msg/s	   16640 B/op	       8 allocs/op
+BenchmarkPubSub/transport=tcp/size=4K/subs=4-20         	   71391	     15108 ns/op	 271.12 MB/s	     66192 msg/s	   16640 B/op	       8 allocs/op
+BenchmarkPubSub/transport=tcp/size=4K/subs=4-20         	   73456	     15577 ns/op	 262.95 MB/s	     64198 msg/s	   16640 B/op	       8 allocs/op
+BenchmarkPubSub/transport=tcp/size=4K/subs=4-20         	   79186	     13958 ns/op	 293.44 MB/s	     71641 msg/s	   16640 B/op	       8 allocs/op
+BenchmarkPubSub/transport=tcp/size=4K/subs=4-20         	   74930	     14077 ns/op	 290.97 MB/s	     71038 msg/s	   16640 B/op	       8 allocs/op
+BenchmarkPubSub/transport=tcp/size=4K/subs=4-20         	   73080	     14237 ns/op	 287.70 MB/s	     70239 msg/s	   16640 B/op	       8 allocs/op
+BenchmarkPubSub/transport=tcp/size=4K/subs=4-20         	   83277	     14330 ns/op	 285.83 MB/s	     69782 msg/s	   16640 B/op	       8 allocs/op
+BenchmarkConnect/transport=inproc-20                    	   13862	     94326 ns/op	    1305 B/op	      13 allocs/op
+BenchmarkConnect/transport=inproc-20                    	   13668	     81562 ns/op	    1305 B/op	      13 allocs/op
+BenchmarkConnect/transport=inproc-20                    	   15327	     79770 ns/op	    1305 B/op	      13 allocs/op
+BenchmarkConnect/transport=inproc-20                    	   15510	     73638 ns/op	    1305 B/op	      13 allocs/op
+BenchmarkConnect/transport=inproc-20                    	   16621	     74534 ns/op	    1305 B/op	      13 allocs/op
+BenchmarkConnect/transport=inproc-20                    	   15452	     80994 ns/op	    1305 B/op	      13 allocs/op
+BenchmarkConnect/transport=inproc-20                    	   15386	     79613 ns/op	    1305 B/op	      13 allocs/op
+BenchmarkConnect/transport=inproc-20                    	   14881	     83350 ns/op	    1305 B/op	      13 allocs/op
+BenchmarkConnect/transport=inproc-20                    	   12841	     85992 ns/op	    1305 B/op	      13 allocs/op
+BenchmarkConnect/transport=inproc-20                    	   13372	     81913 ns/op	    1305 B/op	      13 allocs/op
+BenchmarkConnect/transport=ipc-20                       	    7160	    180896 ns/op	    1345 B/op	      14 allocs/op
+BenchmarkConnect/transport=ipc-20                       	    6466	    172329 ns/op	    1345 B/op	      14 allocs/op
+BenchmarkConnect/transport=ipc-20                       	    6588	    181835 ns/op	    1345 B/op	      14 allocs/op
+BenchmarkConnect/transport=ipc-20                       	    7216	    188458 ns/op	    1345 B/op	      14 allocs/op
+BenchmarkConnect/transport=ipc-20                       	    7809	    163439 ns/op	    1345 B/op	      14 allocs/op
+BenchmarkConnect/transport=ipc-20                       	    7099	    165376 ns/op	    1345 B/op	      14 allocs/op
+BenchmarkConnect/transport=ipc-20                       	    7330	    163264 ns/op	    1345 B/op	      14 allocs/op
+BenchmarkConnect/transport=ipc-20                       	    7466	    168470 ns/op	    1345 B/op	      14 allocs/op
+BenchmarkConnect/transport=ipc-20                       	    7599	    161062 ns/op	    1345 B/op	      14 allocs/op
+BenchmarkConnect/transport=ipc-20                       	    7429	    160212 ns/op	    1345 B/op	      14 allocs/op
+BenchmarkConnect/transport=tcp-20                       	    2796	    369559 ns/op	    1271 B/op	      11 allocs/op
+BenchmarkConnect/transport=tcp-20                       	    3105	    375155 ns/op	    1272 B/op	      11 allocs/op
+BenchmarkConnect/transport=tcp-20                       	    3388	    380257 ns/op	    1271 B/op	      11 allocs/op
+BenchmarkConnect/transport=tcp-20                       	    2877	    369994 ns/op	    1271 B/op	      11 allocs/op
+BenchmarkConnect/transport=tcp-20                       	    2872	    387911 ns/op	    1271 B/op	      11 allocs/op
+BenchmarkConnect/transport=tcp-20                       	    3145	    385724 ns/op	    1272 B/op	      11 allocs/op
+BenchmarkConnect/transport=tcp-20                       	    2982	    362355 ns/op	    1271 B/op	      11 allocs/op
+BenchmarkConnect/transport=tcp-20                       	    3120	    384474 ns/op	    1271 B/op	      11 allocs/op
+BenchmarkConnect/transport=tcp-20                       	    2686	    392358 ns/op	    1271 B/op	      11 allocs/op
+BenchmarkConnect/transport=tcp-20                       	    3306	    391391 ns/op	    1271 B/op	      11 allocs/op
+PASS
+ok  	github.com/samlee-dev/gozeromq/bench	592.760s
