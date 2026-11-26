@@ -1,0 +1,107 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  go:
+    name: Go tests (Linux)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: gofmt
+        run: |
+          out=$(gofmt -l $(git ls-files '*.go' | grep -v '^tests/libzmq/'))
+          if [ -n "$out" ]; then echo "not gofmt'ed:"; echo "$out"; exit 1; fi
+      - name: go vet
+        run: go vet ./...
+      # One package at a time: pebbe's root and draft tests use the same TCP
+      # ports.
+      - name: go test
+        run: go test -p 1 -count=1 ./...
+      - name: go test -race
+        run: go test -p 1 -count=1 -race ./tests/bufpool/... ./tests/pebbe/...
+
+  upstream:
+    name: libzmq test suite (Linux)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Install CMake, a C++ compiler and libsodium
+        run: sudo apt-get update && sudo apt-get install -y cmake g++ pkg-config libsodium-dev
+      # test_fork and test_zmq_ppoll_signals cannot pass with a Go runtime
+      # (see README).
+      - name: make test
+        run: make test JOBS=4 TESTS_EXCLUDE='test_fork|test_zmq_ppoll_signals'
+      - name: Output of the failed tests
+        if: failure()
+        run: ctest --test-dir build/tests --rerun-failed --output-on-failure
+
+  cross:
+    name: Build ${{ matrix.goos }}/${{ matrix.goarch }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { goos: windows, goarch: amd64 }
+          - { goos: windows, goarch: arm64 }
+          - { goos: darwin, goarch: arm64 }
+          - { goos: darwin, goarch: amd64 }
+          - { goos: freebsd, goarch: amd64 }
+          - { goos: openbsd, goarch: amd64 }
+          - { goos: netbsd, goarch: amd64 }
+          - { goos: linux, goarch: arm64 }
+          - { goos: linux, goarch: arm }
+          - { goos: linux, goarch: "386" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      # capi needs cgo and is only built on Linux (upstream job).
+      - name: go vet
+        env:
+          CGO_ENABLED: "0"
+          GOOS: ${{ matrix.goos }}
+          GOARCH: ${{ matrix.goarch }}
+        run: go vet ./zmq4/... ./internal/... ./tests/bufpool/... ./tests/pebbe/... ./bench/...
+
+  # The Go tests on Windows and macOS: never run there before this CI (only
+  # under Wine, or not at all), so they do not fail the build yet.
+  go-other:
+    name: Go tests (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: go test
+        shell: bash
+        run: go test -p 1 -count=1 ./zmq4/... ./internal/... ./tests/bufpool/... ./tests/pebbe/...

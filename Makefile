@@ -4,8 +4,11 @@ SHELL       := /bin/bash
 
 BUILD ?= build
 JOBS  ?= 4
-# Regular expression selecting the tests to run, e.g. make test TESTS=reqrep
+# Regular expressions selecting the tests to run and to skip, e.g.
+# make test TESTS=reqrep TESTS_EXCLUDE='test_fork|test_zmq_ppoll_signals'
 TESTS ?=
+TESTS_EXCLUDE ?=
+CTEST_SELECT = $(if $(TESTS),-R '$(TESTS)') $(if $(TESTS_EXCLUDE),-E '$(TESTS_EXCLUDE)')
 # Build tags. gozmq_portable selects on Linux the poller and the signaler
 # the other systems use (select () and a socket pair instead of epoll and
 # an eventfd), to test them there:
@@ -26,7 +29,7 @@ lib:
 test: lib
 	cmake -S tests -B $(BUILD)/tests -DZMQ_LIBRARY=$(abspath $(GOLIB))
 	cmake --build $(BUILD)/tests -j
-	ctest --test-dir $(BUILD)/tests -j $(JOBS) $(if $(TESTS),-R '$(TESTS)')
+	ctest --test-dir $(BUILD)/tests -j $(JOBS) $(CTEST_SELECT)
 
 # Go tests: pebbe/zmq4's own tests on the public API (root and draft) and
 # the Go ports of upstream unit tests. One package at a time: pebbe's root
@@ -51,7 +54,7 @@ test-windows: lib-windows
 	@# would otherwise eat the time limit of the first tests.
 	-$(WINE_ENV) wineserver -p 60 </dev/null >/dev/null 2>&1
 	-$(WINE_ENV) wine cmd /c exit </dev/null >/dev/null 2>&1
-	$(WINE_ENV) ctest --test-dir $(WINBUILD)/tests -j $(JOBS) $(if $(TESTS),-R '$(TESTS)')
+	$(WINE_ENV) ctest --test-dir $(WINBUILD)/tests -j $(JOBS) $(CTEST_SELECT)
 
 test-go-windows:
 	$(WINE_ENV) GOOS=windows go test -exec wine -tags '$(GOTAGS)' -p 1 -count=1 ./...
@@ -69,7 +72,7 @@ lib-armv7:
 test-armv7: lib-armv7
 	cmake -S tests -B $(ARMBUILD)/tests -DCMAKE_TOOLCHAIN_FILE=$(abspath tests/arm-linux-gnueabihf.cmake) -DZMQ_LIBRARY=$(abspath $(ARMLIB))
 	cmake --build $(ARMBUILD)/tests -j
-	ctest --test-dir $(ARMBUILD)/tests -j $(JOBS) $(if $(TESTS),-R '$(TESTS)')
+	ctest --test-dir $(ARMBUILD)/tests -j $(JOBS) $(CTEST_SELECT)
 
 test-go-armv7:
 	$(ARM_ENV) go test -exec qemu-arm -tags '$(GOTAGS)' -p 1 -count=1 ./...
@@ -83,7 +86,7 @@ test-reference:
 	@test -n "$(ZMQ_LIBRARY)" || { echo "usage: make test-reference ZMQ_LIBRARY=/path/to/libzmq.so"; exit 2; }
 	cmake -S tests -B $(BUILD)/tests-reference -DZMQ_LIBRARY=$(abspath $(ZMQ_LIBRARY)) -DZMQ_HAVE_TIPC=$(ZMQ_HAVE_TIPC)
 	cmake --build $(BUILD)/tests-reference -j
-	ctest --test-dir $(BUILD)/tests-reference -j $(JOBS) $(if $(TESTS),-R '$(TESTS)')
+	ctest --test-dir $(BUILD)/tests-reference -j $(JOBS) $(CTEST_SELECT)
 
 # Benchmarks (bench/bench_test.go). The result file can be compared with
 # another one with `make benchstat OLD=... NEW=...`.

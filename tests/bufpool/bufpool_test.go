@@ -11,6 +11,9 @@ package bufpool_test
 import (
 	"encoding/binary"
 	"fmt"
+	"os"
+	"path/filepath"
+	"runtime"
 	"sync"
 	"testing"
 	"time"
@@ -62,7 +65,11 @@ func endpoint(transport string, n int) string {
 	case "inproc":
 		return fmt.Sprintf("inproc://bufpool-%d", n)
 	case "ipc":
-		return fmt.Sprintf("ipc://@gozmq-bufpool-%d-%d", time.Now().UnixNano(), n)
+		name := fmt.Sprintf("gozeromq-bufpool-%d-%d", os.Getpid(), n)
+		if runtime.GOOS == "linux" {
+			return "ipc://@" + name //  abstract namespace: no file
+		}
+		return "ipc://" + filepath.Join(os.TempDir(), name)
 	}
 	return "tcp://127.0.0.1:*"
 }
